@@ -32,6 +32,7 @@ T = {
 }
 
 # kind, name, description, tags, links[(label key or text, url)], wide
+# name_html は、名前に <wbr> を入れる時だけ書く。
 FEATURED = [
     {
         "repo": "Kledotron",
@@ -78,6 +79,7 @@ FEATURED = [
     {
         "repo": "ZipConvertCustomerBarCode",
         "name": "ZipConvertCustomerBarCode",
+        "name_html": "ZipConvertCustomer<wbr>BarCode",  # 折り返す位置
         "kind": {"en": ".NET library", "ja": ".NET ライブラリ"},
         "desc": {
             "en": "Generates Japan Post customer barcodes from a postal code and an address. The demo runs the "
@@ -110,47 +112,47 @@ FEATURED = [
 GROUPS = [
     ({"en": "Talks", "ja": "発表"}, [
         ("XOGPRedirect", {
-            "en": "Slides and a local web service from a lightning talk at VS Code Meetup #28.",
-            "ja": "VS Code Meetup #28 の LT のスライドと、ローカルで動かす Web サービス。"}, "C# · Marp", 2024),
+            "en": "Slides and a local web service from a lightning talk at VS Code Meetup #28",
+            "ja": "VS Code Meetup #28 の LT のスライドと、ローカルで動かす Web サービス"}, "C# · Marp", 2024),
         ("vscode-meetup-lt-20200219", {
-            "en": "Slides from VS Code Meetup #3 on using the Marketplace's extension search API.",
+            "en": "Slides from VS Code Meetup #3 on using the Marketplace's extension search API",
             "ja": "VS Code Meetup #3 のスライド。Marketplace の拡張機能を検索する API の使い方。"}, "Marp", 2020),
     ]),
     # GitHub でアーカイブしたリポジトリは、ここにまとめる。新しい順。
     ({"en": "Archived", "ja": "アーカイブ済み"}, [
         ("TwShow", {
-            "en": "A web app that plays images from Twitter as a slideshow.",
-            "ja": "Twitter の画像をスライドショーで見る Web アプリ。"}, "Node.js", 2023),
+            "en": "A web app that plays images from Twitter as a slideshow",
+            "ja": "Twitter の画像をスライドショーで見る Web アプリ"}, "Node.js", 2023),
         ("SqlExecutor", {
-            "en": "Runs SQL statements against MySQL or PostgreSQL in one batch, packaged as a container image.",
+            "en": "Runs SQL statements against MySQL or PostgreSQL in one batch, packaged as a container image",
             "ja": "MySQL か PostgreSQL に、SQL をまとめて実行する。コンテナー イメージで配る。"}, "C#", 2022),
         ("SlackWebhook", {
-            "en": "A small Slack webhook client, installed as a .NET tool.",
+            "en": "A small Slack webhook client, installed as a .NET tool",
             "ja": "Slack の Webhook に投稿する小さなクライアント。.NET ツールとして入れる。"}, "C#", 2020),
         ("vscode-svgviewer", {
-            "en": "SVG Viewer for VS Code: preview SVG files, export PNG and copy data URIs.",
+            "en": "SVG Viewer for VS Code: preview SVG files, export PNG and copy data URIs",
             "ja": "VS Code の拡張機能 SVG Viewer。SVG のプレビュー、PNG への書き出し、data URI のコピー。"}, "TypeScript", 2019),
         ("GenerateQR", {
-            "en": "A Windows app that makes QR codes for social media accounts.",
-            "ja": "SNS のアカウントの QR コードを作る Windows アプリ。"}, "C#", 2018),
+            "en": "A Windows app that makes QR codes for social media accounts",
+            "ja": "SNS のアカウントの QR コードを作る Windows アプリ"}, "C#", 2018),
         ("datauri-to-clipboard", {
-            "en": "Converts an image file to a data URI and copies it to the clipboard.",
+            "en": "Converts an image file to a data URI and copies it to the clipboard",
             "ja": "画像ファイルを data URI に変えて、クリップボードにコピーする。"}, "Node.js", 2017),
         ("vscode-lite-server", {
-            "en": "A VS Code extension that starts and stops lite-server from the editor.",
-            "ja": "エディターから lite-server を起動、停止する VS Code の拡張機能。"}, "TypeScript", 2016),
+            "en": "A VS Code extension that starts and stops lite-server from the editor",
+            "ja": "エディターから lite-server を起動、停止する VS Code の拡張機能"}, "TypeScript", 2016),
         ("vscode-teratail", {
-            "en": "A VS Code extension for reading questions from the Japanese Q&A site teratail.",
-            "ja": "Q&A サイト teratail の質問をエディターで読む VS Code の拡張機能。"}, "TypeScript", 2016),
+            "en": "A VS Code extension for reading questions from the Japanese Q&A site teratail",
+            "ja": "Q&A サイト teratail の質問をエディターで読む VS Code の拡張機能"}, "TypeScript", 2016),
         ("teratailApiClient", {
-            "en": "teratail API client for .NET.",
-            "ja": ".NET 用の teratail API クライアント。"}, "C#", 2016),
+            "en": "teratail API client for .NET",
+            "ja": ".NET 用の teratail API クライアント"}, "C#", 2016),
         ("simple-chat", {
-            "en": "A chat client and server built with Electron, with notifications, a message log and a member list.",
+            "en": "A chat client and server built with Electron, with notifications, a message log and a member list",
             "ja": "Electron で作ったチャットのクライアントとサーバー。通知、メッセージの履歴、参加者の一覧がある。"}, "Electron", 2015),
         ("node-teratail", {
-            "en": "teratail API client for Node.js.",
-            "ja": "Node.js 用の teratail API クライアント。"}, "Node.js", 2015),
+            "en": "teratail API client for Node.js",
+            "ja": "Node.js 用の teratail API クライアント"}, "Node.js", 2015),
     ]),
 ]
 
@@ -159,37 +161,44 @@ ARCHIVED = {repo for repo, *_ in GROUPS[-1][1]}
 SHIELDS = "https://img.shields.io/"
 
 
-def workflow(repo, file, branch):
+STATUS = {
+    "ci": {"en": "CI status", "ja": "CI の状態"},
+    "build": {"en": "Build status", "ja": "ビルドの状態"},
+    "deploy": {"en": "Deploy status", "ja": "デプロイの状態"},
+}
+
+
+def workflow(repo, file, branch, kind="ci"):
     base = f"{GH}{repo}/actions/workflows/{file}"
-    return (file.split(".")[0], f"{base}/badge.svg?branch={branch}", base)
+    return (STATUS[kind], f"{base}/badge.svg?branch={branch}", base)
 
 
 def nuget(package):
     url = f"https://www.nuget.org/packages/{package}"
-    return [("NuGet", f"{SHIELDS}nuget/v/{package}", url),
-            ("NuGet downloads", f"{SHIELDS}nuget/dt/{package}", url)]
+    return [({"en": "NuGet version", "ja": "NuGet のバージョン"}, f"{SHIELDS}nuget/v/{package}", url),
+            ({"en": "NuGet downloads", "ja": "NuGet のダウンロード数"}, f"{SHIELDS}nuget/dt/{package}", url)]
 
 
-# repo: [(alt, image, link)]
+# repo: [(alt {en, ja}, image, link)]
+# alt は画像の中身ではなく、何のバッジかを書く。ライセンスはタグにあるので、バッジにしない。
 BADGES = {
-    "Kledotron": [("License", f"{SHIELDS}github/license/cssho/Kledotron", f"{GH}Kledotron/blob/master/LICENSE")],
-    "VSMarketplaceBadges": [workflow("VSMarketplaceBadges", "deploy-lambda.yml", "master"),
-                            ("License", f"{SHIELDS}github/license/cssho/VSMarketplaceBadges", f"{GH}VSMarketplaceBadges")],
-    "mimamori-timer": [workflow("mimamori-timer", "ci.yml", "main"),
-                       ("License", f"{SHIELDS}github/license/cssho/mimamori-timer", f"{GH}mimamori-timer/blob/main/LICENSE")],
-    "ZipConvertCustomerBarCode": [workflow("ZipConvertCustomerBarCode", "build.yml", "master"),
+    "VSMarketplaceBadges": [workflow("VSMarketplaceBadges", "deploy-lambda.yml", "master", "deploy")],
+    "mimamori-timer": [workflow("mimamori-timer", "ci.yml", "main")],
+    "ZipConvertCustomerBarCode": [workflow("ZipConvertCustomerBarCode", "build.yml", "master", "build"),
                                   *nuget("ZipConvertCustomerBarCode")],
     "md-condition": [workflow("md-condition", "pythonapp.yml", "master"),
-                     ("PyPI", f"{SHIELDS}pypi/v/md-condition", "https://pypi.org/project/md-condition/"),
-                     ("Downloads", "https://static.pepy.tech/badge/md-condition/month", "https://pepy.tech/project/md-condition")],
+                     ({"en": "PyPI version", "ja": "PyPI のバージョン"},
+                      f"{SHIELDS}pypi/v/md-condition", "https://pypi.org/project/md-condition/"),
+                     ({"en": "PyPI downloads per month", "ja": "PyPI の月間ダウンロード数"},
+                      "https://static.pepy.tech/badge/md-condition/month", "https://pepy.tech/project/md-condition")],
 }
 
 
-def badges(repo):
+def badges(repo, lang):
     if repo in ARCHIVED or repo not in BADGES:
         return ""
     return '<span class="badges">' + "".join(
-        f'<a href="{escape(link)}"><img src="{escape(img)}" alt="{escape(alt)}" height="20" loading="lazy"></a>'
+        f'<a href="{escape(link)}"><img src="{escape(img)}" alt="{escape(alt[lang])}" height="20" loading="lazy"></a>'
         for alt, img, link in BADGES[repo]) + "</span>"
 
 
@@ -201,13 +210,15 @@ def card(item, lang):
     t = T[lang]
     links = [(tr(label, lang), tr(url, lang)) for label, url in item["links"]]
     links.append((t["source"], GH + item["repo"]))
+    name = item.get("name_html") or escape(tr(item["name"], lang))
+    badge = badges(item["repo"], lang)
+    badge = f"          {badge}\n" if badge else ""
     return f"""      <article class="card{' wide' if item.get('wide') else ''}">
         <span class="kind">{escape(tr(item['kind'], lang))}</span>
-        <h3>{escape(tr(item['name'], lang))}</h3>
+        <h3>{name}</h3>
         <p>{escape(tr(item['desc'], lang))}</p>
         <div class="foot">
-          {badges(item['repo'])}
-          <ul class="tags">{''.join(f'<li>{escape(x)}</li>' for x in item['tags'])}</ul>
+{badge}          <ul class="tags">{''.join(f'<li>{escape(x)}</li>' for x in item['tags'])}</ul>
           <div class="links">{''.join(f'<a href="{escape(u)}">{escape(l)}</a>' for l, u in links)}</div>
         </div>
       </article>"""
@@ -217,7 +228,7 @@ def group(title, rows, lang):
     items = "\n".join(
         f"""        <li{' class="archived"' if repo in ARCHIVED else ''}>
           <span class="name"><a href="{GH}{repo}">{escape(repo)}</a></span>
-          <span class="desc">{escape(desc[lang])}{badges(repo)}</span>
+          <span class="desc">{escape(desc[lang])}{badges(repo, lang)}</span>
           <span class="meta">{escape(stack)} · {year}</span>
         </li>"""
         for repo, desc, stack, year in rows
@@ -242,6 +253,7 @@ def page(lang):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>{escape(t['title'])}</title>
 <meta name="description" content="{escape(t['desc'])}">
 <link rel="canonical" href="https://cssho.dev{here}">
