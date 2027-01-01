@@ -173,7 +173,7 @@ def nuget(package):
 # repo: [(alt, image, link)]
 BADGES = {
     "Kledotron": [("License", f"{SHIELDS}github/license/cssho/Kledotron", f"{GH}Kledotron/blob/master/LICENSE")],
-    "VSMarketplaceBadges": [workflow("VSMarketplaceBadges", "test.yml", "master"),
+    "VSMarketplaceBadges": [workflow("VSMarketplaceBadges", "deploy-lambda.yml", "master"),
                             ("License", f"{SHIELDS}github/license/cssho/VSMarketplaceBadges", f"{GH}VSMarketplaceBadges")],
     "mimamori-timer": [workflow("mimamori-timer", "ci.yml", "main"),
                        ("License", f"{SHIELDS}github/license/cssho/mimamori-timer", f"{GH}mimamori-timer/blob/main/LICENSE")],
