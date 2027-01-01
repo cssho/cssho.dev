@@ -1,10 +1,9 @@
 :root {
-  --bg: #f6f4ee;
-  --surface: #fffdf8;
-  --ink: #1b1a17;
-  --muted: #6a665c;
-  --line: #dcd7c9;
-  --accent: #b4421c;
+  --bg: #ffffff;
+  --ink: #161616;
+  --muted: #666666;
+  --line: #e2e2e2;
+  --accent: #1d4ed8;
   --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
   color-scheme: light dark;
@@ -12,12 +11,11 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14130f;
-    --surface: #1c1b16;
-    --ink: #ece8dc;
-    --muted: #9a9587;
-    --line: #34322a;
-    --accent: #f08a5d;
+    --bg: #111111;
+    --ink: #ededed;
+    --muted: #9b9b9b;
+    --line: #2c2c2c;
+    --accent: #8ab4ff;
   }
 }
 
@@ -29,7 +27,6 @@
 
 :root:lang(ja) {
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic M", Meiryo, "Noto Sans JP", sans-serif;
-  --mono: "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", "Hiragino Sans", "Yu Gothic M", Meiryo, "Noto Sans JP", monospace;
   line-break: strict;
 }
 
@@ -59,119 +56,81 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
   justify-content: space-between;
   align-items: baseline;
   padding: 24px 0;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .top a { padding-block: 2px; text-decoration: none; }
 .top nav { display: flex; gap: 16px; }
 .top [aria-current] { color: var(--ink); }
 
-.hero { padding: 56px 0 64px; border-bottom: 1px solid var(--line); }
-.hero h1 {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: clamp(3.5rem, 1rem + 11vw, 8.25rem);
-  font-weight: 600;
-  letter-spacing: -0.06em;
-  line-height: 0.95;
-}
-.hero h1 span { color: var(--accent); }
-.hero p { max-width: 40em; margin: 28px 0 0; font-size: 1.1875rem; text-wrap: pretty; }
-.hero ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--mono);
-  font-size: 0.875rem;
-}
-
+.hero { display: flex; align-items: flex-start; gap: 24px; padding: 40px 0 56px; }
+.hero .avatar { flex: none; width: 96px; height: 96px; border-radius: 8px; }
+.hero h1 { margin: 0; font-size: 2.5rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.hero p { max-width: 40em; margin: 12px 0 0; font-size: 1.125rem; text-wrap: pretty; }
+.hero ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 16px 0 0; padding: 0; list-style: none; }
 .hero ul a { display: inline-block; padding-block: 2px; }
 
 /* ---------- sections ---------- */
 
-section { padding: 52px 0 12px; }
-section > h2 {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 24px;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-section > h2::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+section { padding: 0 0 56px; }
+section > h2 { margin: 0 0 12px; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
 
-/* ---------- featured ---------- */
+.meta { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
-.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-.card {
-  grid-column: span 2;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 24px 24px 20px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-.card.wide { grid-column: span 3; }
-.card .kind { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
-.card h3 { margin: 4px 0 8px; overflow-wrap: anywhere; font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
-.card p { margin: 0 0 16px; color: var(--muted); font-size: 0.9375rem; text-wrap: pretty; }
-.card .foot { margin-top: auto; }
+/* ---------- now ---------- */
 
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
-.tags li {
-  padding: 2px 8px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
+.works, .rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 
-.links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: var(--mono); font-size: 0.8125rem; }
-.links a { padding-block: 2px; }
-.links a::after { content: " \2197"; color: var(--muted); font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", "Segoe UI Symbol", monospace; }
-.links a:hover::after { color: inherit; }
-
-/* ---------- lists ---------- */
-
-.rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-.rows li {
+.works > li {
   display: grid;
-  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto;
-  gap: 4px 24px;
-  align-items: baseline;
-  padding: 12px 0;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 8px 32px;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
-.rows .name { font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; }
-.rows .name a { text-decoration: none; }
-.rows .desc { color: var(--muted); font-size: 0.9375rem; }
-.rows .desc a { color: var(--ink); }
-.rows .meta { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.works h3 { margin: 0; overflow-wrap: anywhere; font-size: 1.25rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.works .meta { margin: 4px 0 0; }
+.works .body > p { max-width: 38em; margin: 0 0 16px; text-wrap: pretty; }
+
+.links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.9375rem; }
+.links a { padding-block: 2px; }
 
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .badges a { display: block; line-height: 0; }
 .badges img { display: block; height: 20px; }
+
+/* What the project itself puts out: a printed barcode, badges served right now. */
+.show { margin: 0 0 16px; }
+.show .badges { margin: 0; }
+.show .label { display: inline-block; max-width: 100%; padding: 12px 16px; background: #ffffff; border: 1px solid var(--line); border-radius: 4px; line-height: 0; }
+.show .label svg { display: block; max-width: 100%; height: auto; fill: #111111; }
+.show figcaption { margin: 8px 0 0; color: var(--muted); font-size: 0.8125rem; }
+
+/* ---------- lists ---------- */
+
+.rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) auto;
+  gap: 4px 32px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows .name { font-family: var(--mono); font-size: 0.875rem; overflow-wrap: anywhere; }
+.rows .name a { text-decoration: none; }
+.rows .name a:hover { text-decoration: underline; }
+.rows .desc { font-size: 0.9375rem; }
+.rows .meta { white-space: nowrap; }
 .rows .badges { margin: 8px 0 0; }
 
-.rows .archived .name a { color: var(--muted); }
+.rows .archived .name a, .rows .archived .desc { color: var(--muted); }
+.rows .archived .name a:hover { color: var(--accent); }
 
 /* ---------- footer ---------- */
 
 footer {
-  margin-top: 56px;
   padding: 24px 0 48px;
   border-top: 1px solid var(--line);
-  font-family: var(--mono);
   font-size: 0.8125rem;
   color: var(--muted);
   display: flex;
@@ -180,15 +139,13 @@ footer {
   gap: 8px 24px;
 }
 
-@media (max-width: 860px) {
-  .card, .card.wide { grid-column: span 3; }
-}
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .wrap { padding: 0 16px; }
-  .hero { padding: 32px 0 44px; }
+  .hero { flex-direction: column; gap: 16px; padding: 24px 0 40px; }
+  .hero .avatar { width: 72px; height: 72px; }
+  .hero h1 { font-size: 2rem; }
   .hero p { font-size: 1.0625rem; }
-  .cards { grid-template-columns: 1fr; }
-  .card, .card.wide { grid-column: auto; }
+  .works > li { grid-template-columns: 1fr; gap: 12px; }
   .rows li { grid-template-columns: 1fr auto; }
   .rows .desc { grid-column: 1 / -1; grid-row: 2; }
 }

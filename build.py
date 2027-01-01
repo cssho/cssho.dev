@@ -31,7 +31,8 @@ T = {
     },
 }
 
-# kind, name, description, tags, links[(label key or text, url)], wide
+# kind, name, description, tags, links[(label key or text, url)]
+# show は、その作品が実際に出すものを見せる時だけ書く。 SHOWS のキー。
 # name_html は、名前に <wbr> を入れる時だけ書く。
 FEATURED = [
     {
@@ -47,7 +48,6 @@ FEATURED = [
         },
         "tags": ["Kotlin", "Jetpack Compose", "Rust", "GPL-3.0"],
         "links": [({"en": "Website", "ja": "サイト"}, {"en": "https://kledotron.cssho.dev/", "ja": "https://kledotron.cssho.dev/ja/"})],
-        "wide": True,
     },
     {
         "repo": "VSMarketplaceBadges",
@@ -61,7 +61,7 @@ FEATURED = [
         },
         "tags": [".NET 10", "AWS Lambda", "CloudFront", "Terraform"],
         "links": [("vsmarketplacebadges.dev", "https://vsmarketplacebadges.dev")],
-        "wide": True,
+        "show": "badges",
     },
     {
         "repo": "mimamori-timer",
@@ -73,7 +73,7 @@ FEATURED = [
             "ja": "子どもの端末の、1 日の利用時間を制限するアプリ。Google ファミリー リンクと一緒に使い、"
                   "端末を再起動した後も制限を保ちます。",
         },
-        "tags": ["Java", "Android", "MIT"],
+        "tags": ["Java", "MIT"],
         "links": [],
     },
     {
@@ -92,6 +92,7 @@ FEATURED = [
             ({"en": "Demo", "ja": "デモ"}, "https://cssho.github.io/ZipConvertCustomerBarCode/"),
             ("NuGet", "https://www.nuget.org/packages/ZipConvertCustomerBarCode"),
         ],
+        "show": "barcode",
     },
     {
         "repo": "md-condition",
@@ -103,7 +104,7 @@ FEATURED = [
             "ja": "Python-Markdown の拡張。文書の一部を #if / #else / #endif のコメントで囲み、"
                   "シンボルで出力する所を切り替えます。",
         },
-        "tags": ["Python", "PyPI"],
+        "tags": ["PyPI"],
         "links": [("PyPI", "https://pypi.org/project/md-condition/")],
     },
 ]
@@ -206,22 +207,76 @@ def tr(value, lang):
     return value[lang] if isinstance(value, dict) else value
 
 
-def card(item, lang):
+# カスタマバーコード。表は ZipConvertCustomerBarCode の CustomerBarCode.cs と同じ。
+# L: ロングバー、A: セミロングバー(上)、D: セミロングバー(下)、T: タイミングバー
+BARS = {
+    "0": "LTT", "1": "LLT", "2": "LDA", "3": "DLA", "4": "LAD",
+    "5": "LTL", "6": "DAL", "7": "ALD", "8": "ADL", "9": "TLL",
+    "-": "TLT", "CC1": "DAT", "CC2": "DTA", "CC3": "ADT", "CC4": "TDA",
+    "CC5": "ATD", "CC6": "TAD", "CC7": "TTL", "CC8": "LLL",
+}
+CHECK = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "-",
+         "CC1", "CC2", "CC3", "CC4", "CC5", "CC6", "CC7", "CC8"]
+BAR_SHAPE = {"L": (0, 12), "A": (0, 8), "D": (4, 8), "T": (4, 4)}  # y, height
+
+# 東京タワーの住所。〒105-0011 東京都港区芝公園 4-2-8
+BARCODE_ZIP, BARCODE_NUMBER = "1050011", "4-2-8"
+
+
+def barcode_svg(zip_code, number, label):
+    symbols = (list(zip_code) + list(number) + ["CC4"] * 13)[:20]
+    total = sum(CHECK.index(x) for x in symbols)
+    symbols.append(CHECK[-total % 19])
+    bars = "LD" + "".join(BARS[x] for x in symbols) + "DL"
+    rects = "".join(
+        f'<rect x="{i * 4}" y="{BAR_SHAPE[b][0]}" width="2" height="{BAR_SHAPE[b][1]}"/>'
+        for i, b in enumerate(bars))
+    width = len(bars) * 4 - 2
+    return (f'<svg viewBox="0 0 {width} 12" width="{width}" height="12" role="img" '
+            f'aria-label="{escape(label)}">{rects}</svg>')
+
+
+VSMB = "https://vsmarketplacebadges.dev/"
+VSMB_ITEM = "cssho.vscode-svgviewer"
+
+
+def show(key, lang):
+    """その作品が実際に出すもの。バーコードは同じ規則で作り、バッジは動いているサービスから取る。"""
+    if key == "barcode":
+        caption = {"en": f"The customer barcode for 〒{BARCODE_ZIP[:3]}-{BARCODE_ZIP[3:]}, {BARCODE_NUMBER}",
+                   "ja": f"〒{BARCODE_ZIP[:3]}-{BARCODE_ZIP[3:]} {BARCODE_NUMBER} のカスタマバーコード"}[lang]
+        return (f'<figure class="show"><div class="label">{barcode_svg(BARCODE_ZIP, BARCODE_NUMBER, caption)}</div>'
+                f'<figcaption>{escape(caption)}</figcaption></figure>')
+    if key == "badges":
+        kinds = [("version-short", {"en": "Version", "ja": "バージョン"}),
+                 ("installs-short", {"en": "Installs", "ja": "インストール数"}),
+                 ("rating-short", {"en": "Rating", "ja": "評価"})]
+        caption = {"en": f"Served now for {VSMB_ITEM}", "ja": f"{VSMB_ITEM} のバッジ。いま返しているもの"}[lang]
+        imgs = "".join(
+            f'<img src="{VSMB}{kind}/{VSMB_ITEM}.svg" alt="{escape(alt[lang])}" height="20" loading="lazy">'
+            for kind, alt in kinds)
+        return (f'<figure class="show"><div class="badges">{imgs}</div>'
+                f'<figcaption>{escape(caption)}</figcaption></figure>')
+    return ""
+
+
+def work(item, lang):
     t = T[lang]
     links = [(tr(label, lang), tr(url, lang)) for label, url in item["links"]]
     links.append((t["source"], GH + item["repo"]))
     name = item.get("name_html") or escape(tr(item["name"], lang))
-    badge = badges(item["repo"], lang)
-    badge = f"          {badge}\n" if badge else ""
-    return f"""      <article class="card{' wide' if item.get('wide') else ''}">
-        <span class="kind">{escape(tr(item['kind'], lang))}</span>
-        <h3>{name}</h3>
-        <p>{escape(tr(item['desc'], lang))}</p>
-        <div class="foot">
-{badge}          <ul class="tags">{''.join(f'<li>{escape(x)}</li>' for x in item['tags'])}</ul>
-          <div class="links">{''.join(f'<a href="{escape(u)}">{escape(l)}</a>' for l, u in links)}</div>
-        </div>
-      </article>"""
+    meta = " · ".join([tr(item["kind"], lang), *item["tags"]])
+    extra = "".join(f"          {x}\n" for x in (show(item.get("show"), lang), badges(item["repo"], lang)) if x)
+    return f"""        <li>
+          <div class="head">
+            <h3>{name}</h3>
+            <p class="meta">{escape(meta)}</p>
+          </div>
+          <div class="body">
+            <p>{escape(tr(item['desc'], lang))}</p>
+{extra.replace("          <", "            <")}            <div class="links">{''.join(f'<a href="{escape(u)}">{escape(l)}</a>' for l, u in links)}</div>
+          </div>
+        </li>"""
 
 
 def group(title, rows, lang):
@@ -243,10 +298,12 @@ def group(title, rows, lang):
 
 def page(lang):
     t = T[lang]
-    css = "style.css" if lang == "en" else "../style.css"
+    up = "" if lang == "en" else "../"
+    css = up + "style.css"
+    icon = up + "icon.jpg"
     other_label, other_href = t["other_lang"]
     here = "/" if lang == "en" else "/ja/"
-    cards = "\n".join(card(x, lang) for x in FEATURED)
+    works = "\n".join(work(x, lang) for x in FEATURED)
     groups = "\n".join(group(title, rows, lang) for title, rows in GROUPS)
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -263,7 +320,8 @@ def page(lang):
 <meta property="og:description" content="{escape(t['desc'])}">
 <meta property="og:url" content="https://cssho.dev{here}">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='18' text-anchor='middle' fill='%23f08a5d'%3Ec_%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://cssho.dev/icon.jpg">
+<link rel="icon" href="{icon}" type="image/jpeg">
 <link rel="stylesheet" href="{css}">
 </head>
 <body>
@@ -277,18 +335,22 @@ def page(lang):
   </header>
   <main>
     <div class="hero">
-      <h1>cssho<span>_</span></h1>
-      <p>{escape(t['lead'])}</p>
-      <ul>
-        <li><a href="https://github.com/cssho">github.com/cssho</a></li>
-        <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
-      </ul>
+      <img class="avatar" src="{icon}" alt="" width="96" height="96">
+      <div>
+        <h1>cssho</h1>
+        <p>{escape(t['lead'])}</p>
+        <ul>
+          <li><a href="https://github.com/cssho">github.com/cssho</a></li>
+          <li><a href="https://github.com/sponsors/cssho">{"Sponsor" if lang == "en" else "スポンサーになる"}</a></li>
+          <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
+        </ul>
+      </div>
     </div>
     <section>
       <h2>{escape(t['featured'])}</h2>
-      <div class="cards">
-{cards}
-      </div>
+      <ul class="works">
+{works}
+      </ul>
     </section>
 {groups}
   </main>

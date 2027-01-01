@@ -13,7 +13,8 @@
 <meta property="og:description" content="Open-source work by cssho: Android apps, .NET and Python libraries, VS Code extensions and a badge service.">
 <meta property="og:url" content="https://cssho.dev/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='18' text-anchor='middle' fill='%23f08a5d'%3Ec_%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://cssho.dev/icon.jpg">
+<link rel="icon" href="icon.jpg" type="image/jpeg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,66 +28,77 @@
   </header>
   <main>
     <div class="hero">
-      <h1>cssho<span>_</span></h1>
-      <p>I&#x27;m an independent developer. I make Android apps, small libraries and tools for other developers, and publish the source on GitHub. This page lists the public repositories.</p>
-      <ul>
-        <li><a href="https://github.com/cssho">github.com/cssho</a></li>
-        <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
-      </ul>
+      <img class="avatar" src="icon.jpg" alt="" width="96" height="96">
+      <div>
+        <h1>cssho</h1>
+        <p>I&#x27;m an independent developer. I make Android apps, small libraries and tools for other developers, and publish the source on GitHub. This page lists the public repositories.</p>
+        <ul>
+          <li><a href="https://github.com/cssho">github.com/cssho</a></li>
+          <li><a href="https://github.com/sponsors/cssho">Sponsor</a></li>
+          <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
+        </ul>
+      </div>
     </div>
     <section>
       <h2>Now</h2>
-      <div class="cards">
-      <article class="card wide">
-        <span class="kind">Android app</span>
-        <h3>KLEDOTRON</h3>
-        <p>A semi-modular synthesizer that turns the changes around you into music. Tilt, light, Wi-Fi signal and device load become modulation sources, and you patch them to the sound by drawing lines with your finger.</p>
-        <div class="foot">
-          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Rust</li><li>GPL-3.0</li></ul>
-          <div class="links"><a href="https://kledotron.cssho.dev/">Website</a><a href="https://github.com/cssho/Kledotron">Source</a></div>
-        </div>
-      </article>
-      <article class="card wide">
-        <span class="kind">Web service</span>
-        <h3>VSMarketplaceBadges</h3>
-        <p>Badges for Visual Studio Marketplace extensions. It serves an extension&#x27;s version, installs and rating as an image you drop into a README. Running since 2016, first as VSMarketplaceBadge.</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml"><img src="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml/badge.svg?branch=master" alt="Deploy status" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>.NET 10</li><li>AWS Lambda</li><li>CloudFront</li><li>Terraform</li></ul>
-          <div class="links"><a href="https://vsmarketplacebadges.dev">vsmarketplacebadges.dev</a><a href="https://github.com/cssho/VSMarketplaceBadges">Source</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <span class="kind">Android app</span>
-        <h3>Mimamori Timer</h3>
-        <p>A parental control app that limits daily screen time on a child&#x27;s device. It is made to run alongside Google Family Link and keeps the limit in place after a restart.</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml"><img src="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>Java</li><li>Android</li><li>MIT</li></ul>
-          <div class="links"><a href="https://github.com/cssho/mimamori-timer">Source</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <span class="kind">.NET library</span>
-        <h3>ZipConvertCustomer<wbr>BarCode</h3>
-        <p>Generates Japan Post customer barcodes from a postal code and an address. The demo runs the library itself in the browser with WebAssembly.</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml"><img src="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml/badge.svg?branch=master" alt="Build status" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/v/ZipConvertCustomerBarCode" alt="NuGet version" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/dt/ZipConvertCustomerBarCode" alt="NuGet downloads" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>C#</li><li>NuGet</li><li>WebAssembly</li><li>MIT</li></ul>
-          <div class="links"><a href="https://cssho.github.io/ZipConvertCustomerBarCode/">Demo</a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode">NuGet</a><a href="https://github.com/cssho/ZipConvertCustomerBarCode">Source</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <span class="kind">Python library</span>
-        <h3>md-condition</h3>
-        <p>An extension to Python-Markdown that adds conditional compilation: wrap parts of a document in #if / #else / #endif comments and choose what to render with symbols.</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml"><img src="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml/badge.svg?branch=master" alt="CI status" height="20" loading="lazy"></a><a href="https://pypi.org/project/md-condition/"><img src="https://img.shields.io/pypi/v/md-condition" alt="PyPI version" height="20" loading="lazy"></a><a href="https://pepy.tech/project/md-condition"><img src="https://static.pepy.tech/badge/md-condition/month" alt="PyPI downloads per month" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>Python</li><li>PyPI</li></ul>
-          <div class="links"><a href="https://pypi.org/project/md-condition/">PyPI</a><a href="https://github.com/cssho/md-condition">Source</a></div>
-        </div>
-      </article>
-      </div>
+      <ul class="works">
+        <li>
+          <div class="head">
+            <h3>KLEDOTRON</h3>
+            <p class="meta">Android app · Kotlin · Jetpack Compose · Rust · GPL-3.0</p>
+          </div>
+          <div class="body">
+            <p>A semi-modular synthesizer that turns the changes around you into music. Tilt, light, Wi-Fi signal and device load become modulation sources, and you patch them to the sound by drawing lines with your finger.</p>
+            <div class="links"><a href="https://kledotron.cssho.dev/">Website</a><a href="https://github.com/cssho/Kledotron">Source</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>VSMarketplaceBadges</h3>
+            <p class="meta">Web service · .NET 10 · AWS Lambda · CloudFront · Terraform</p>
+          </div>
+          <div class="body">
+            <p>Badges for Visual Studio Marketplace extensions. It serves an extension&#x27;s version, installs and rating as an image you drop into a README. Running since 2016, first as VSMarketplaceBadge.</p>
+            <figure class="show"><div class="badges"><img src="https://vsmarketplacebadges.dev/version-short/cssho.vscode-svgviewer.svg" alt="Version" height="20" loading="lazy"><img src="https://vsmarketplacebadges.dev/installs-short/cssho.vscode-svgviewer.svg" alt="Installs" height="20" loading="lazy"><img src="https://vsmarketplacebadges.dev/rating-short/cssho.vscode-svgviewer.svg" alt="Rating" height="20" loading="lazy"></div><figcaption>Served now for cssho.vscode-svgviewer</figcaption></figure>
+            <span class="badges"><a href="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml"><img src="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml/badge.svg?branch=master" alt="Deploy status" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://vsmarketplacebadges.dev">vsmarketplacebadges.dev</a><a href="https://github.com/cssho/VSMarketplaceBadges">Source</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>Mimamori Timer</h3>
+            <p class="meta">Android app · Java · MIT</p>
+          </div>
+          <div class="body">
+            <p>A parental control app that limits daily screen time on a child&#x27;s device. It is made to run alongside Google Family Link and keeps the limit in place after a restart.</p>
+            <span class="badges"><a href="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml"><img src="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://github.com/cssho/mimamori-timer">Source</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>ZipConvertCustomer<wbr>BarCode</h3>
+            <p class="meta">.NET library · C# · NuGet · WebAssembly · MIT</p>
+          </div>
+          <div class="body">
+            <p>Generates Japan Post customer barcodes from a postal code and an address. The demo runs the library itself in the browser with WebAssembly.</p>
+            <figure class="show"><div class="label"><svg viewBox="0 0 266 12" width="266" height="12" role="img" aria-label="The customer barcode for 〒105-0011, 4-2-8"><rect x="0" y="0" width="2" height="12"/><rect x="4" y="4" width="2" height="8"/><rect x="8" y="0" width="2" height="12"/><rect x="12" y="0" width="2" height="12"/><rect x="16" y="4" width="2" height="4"/><rect x="20" y="0" width="2" height="12"/><rect x="24" y="4" width="2" height="4"/><rect x="28" y="4" width="2" height="4"/><rect x="32" y="0" width="2" height="12"/><rect x="36" y="4" width="2" height="4"/><rect x="40" y="0" width="2" height="12"/><rect x="44" y="0" width="2" height="12"/><rect x="48" y="4" width="2" height="4"/><rect x="52" y="4" width="2" height="4"/><rect x="56" y="0" width="2" height="12"/><rect x="60" y="4" width="2" height="4"/><rect x="64" y="4" width="2" height="4"/><rect x="68" y="0" width="2" height="12"/><rect x="72" y="0" width="2" height="12"/><rect x="76" y="4" width="2" height="4"/><rect x="80" y="0" width="2" height="12"/><rect x="84" y="0" width="2" height="12"/><rect x="88" y="4" width="2" height="4"/><rect x="92" y="0" width="2" height="12"/><rect x="96" y="0" width="2" height="8"/><rect x="100" y="4" width="2" height="8"/><rect x="104" y="4" width="2" height="4"/><rect x="108" y="0" width="2" height="12"/><rect x="112" y="4" width="2" height="4"/><rect x="116" y="0" width="2" height="12"/><rect x="120" y="4" width="2" height="8"/><rect x="124" y="0" width="2" height="8"/><rect x="128" y="4" width="2" height="4"/><rect x="132" y="0" width="2" height="12"/><rect x="136" y="4" width="2" height="4"/><rect x="140" y="0" width="2" height="8"/><rect x="144" y="4" width="2" height="8"/><rect x="148" y="0" width="2" height="12"/><rect x="152" y="4" width="2" height="4"/><rect x="156" y="4" width="2" height="8"/><rect x="160" y="0" width="2" height="8"/><rect x="164" y="4" width="2" height="4"/><rect x="168" y="4" width="2" height="8"/><rect x="172" y="0" width="2" height="8"/><rect x="176" y="4" width="2" height="4"/><rect x="180" y="4" width="2" height="8"/><rect x="184" y="0" width="2" height="8"/><rect x="188" y="4" width="2" height="4"/><rect x="192" y="4" width="2" height="8"/><rect x="196" y="0" width="2" height="8"/><rect x="200" y="4" width="2" height="4"/><rect x="204" y="4" width="2" height="8"/><rect x="208" y="0" width="2" height="8"/><rect x="212" y="4" width="2" height="4"/><rect x="216" y="4" width="2" height="8"/><rect x="220" y="0" width="2" height="8"/><rect x="224" y="4" width="2" height="4"/><rect x="228" y="4" width="2" height="8"/><rect x="232" y="0" width="2" height="8"/><rect x="236" y="4" width="2" height="4"/><rect x="240" y="4" width="2" height="8"/><rect x="244" y="0" width="2" height="8"/><rect x="248" y="4" width="2" height="4"/><rect x="252" y="4" width="2" height="4"/><rect x="256" y="0" width="2" height="12"/><rect x="260" y="4" width="2" height="8"/><rect x="264" y="0" width="2" height="12"/></svg></div><figcaption>The customer barcode for 〒105-0011, 4-2-8</figcaption></figure>
+            <span class="badges"><a href="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml"><img src="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml/badge.svg?branch=master" alt="Build status" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/v/ZipConvertCustomerBarCode" alt="NuGet version" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/dt/ZipConvertCustomerBarCode" alt="NuGet downloads" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://cssho.github.io/ZipConvertCustomerBarCode/">Demo</a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode">NuGet</a><a href="https://github.com/cssho/ZipConvertCustomerBarCode">Source</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>md-condition</h3>
+            <p class="meta">Python library · PyPI</p>
+          </div>
+          <div class="body">
+            <p>An extension to Python-Markdown that adds conditional compilation: wrap parts of a document in #if / #else / #endif comments and choose what to render with symbols.</p>
+            <span class="badges"><a href="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml"><img src="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml/badge.svg?branch=master" alt="CI status" height="20" loading="lazy"></a><a href="https://pypi.org/project/md-condition/"><img src="https://img.shields.io/pypi/v/md-condition" alt="PyPI version" height="20" loading="lazy"></a><a href="https://pepy.tech/project/md-condition"><img src="https://static.pepy.tech/badge/md-condition/month" alt="PyPI downloads per month" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://pypi.org/project/md-condition/">PyPI</a><a href="https://github.com/cssho/md-condition">Source</a></div>
+          </div>
+        </li>
+      </ul>
     </section>
     <section>
       <h2>Talks</h2>

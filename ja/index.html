@@ -13,7 +13,8 @@
 <meta property="og:description" content="cssho が公開しているオープンソース: Android アプリ、.NET と Python のライブラリ、VS Code の拡張機能、バッジのサービス。">
 <meta property="og:url" content="https://cssho.dev/ja/">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='18' text-anchor='middle' fill='%23f08a5d'%3Ec_%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://cssho.dev/icon.jpg">
+<link rel="icon" href="../icon.jpg" type="image/jpeg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -27,66 +28,77 @@
   </header>
   <main>
     <div class="hero">
-      <h1>cssho<span>_</span></h1>
-      <p>個人で開発をしています。Android アプリ、小さなライブラリ、開発者向けの道具を作り、ソースコードを GitHub で公開しています。このページは、公開しているリポジトリの一覧です。</p>
-      <ul>
-        <li><a href="https://github.com/cssho">github.com/cssho</a></li>
-        <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
-      </ul>
+      <img class="avatar" src="../icon.jpg" alt="" width="96" height="96">
+      <div>
+        <h1>cssho</h1>
+        <p>個人で開発をしています。Android アプリ、小さなライブラリ、開発者向けの道具を作り、ソースコードを GitHub で公開しています。このページは、公開しているリポジトリの一覧です。</p>
+        <ul>
+          <li><a href="https://github.com/cssho">github.com/cssho</a></li>
+          <li><a href="https://github.com/sponsors/cssho">スポンサーになる</a></li>
+          <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
+        </ul>
+      </div>
     </div>
     <section>
       <h2>いま作っているもの</h2>
-      <div class="cards">
-      <article class="card wide">
-        <span class="kind">Android アプリ</span>
-        <h3>KLEDOTRON</h3>
-        <p>身の回りの変化を音楽に変える、セミモジュラーのシンセサイザー。傾き、明るさ、Wi-Fi の電波、端末の負荷がモジュレーションの元になり、指で線を引いて音につなぎます。</p>
-        <div class="foot">
-          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Rust</li><li>GPL-3.0</li></ul>
-          <div class="links"><a href="https://kledotron.cssho.dev/ja/">サイト</a><a href="https://github.com/cssho/Kledotron">ソース</a></div>
-        </div>
-      </article>
-      <article class="card wide">
-        <span class="kind">Web サービス</span>
-        <h3>VSMarketplaceBadges</h3>
-        <p>Visual Studio Marketplace の拡張機能のバッジ。バージョン、インストール数、評価を、README に貼れる画像で返します。2016 年に VSMarketplaceBadge として始め、今も動かしています。</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml"><img src="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml/badge.svg?branch=master" alt="デプロイの状態" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>.NET 10</li><li>AWS Lambda</li><li>CloudFront</li><li>Terraform</li></ul>
-          <div class="links"><a href="https://vsmarketplacebadges.dev">vsmarketplacebadges.dev</a><a href="https://github.com/cssho/VSMarketplaceBadges">ソース</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <span class="kind">Android アプリ</span>
-        <h3>見守りタイマー</h3>
-        <p>子どもの端末の、1 日の利用時間を制限するアプリ。Google ファミリー リンクと一緒に使い、端末を再起動した後も制限を保ちます。</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml"><img src="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI の状態" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>Java</li><li>Android</li><li>MIT</li></ul>
-          <div class="links"><a href="https://github.com/cssho/mimamori-timer">ソース</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <span class="kind">.NET ライブラリ</span>
-        <h3>ZipConvertCustomer<wbr>BarCode</h3>
-        <p>郵便番号と住所から、郵便物用のカスタマバーコードを作ります。デモは、このライブラリを WebAssembly でそのままブラウザーで動かしています。</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml"><img src="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml/badge.svg?branch=master" alt="ビルドの状態" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/v/ZipConvertCustomerBarCode" alt="NuGet のバージョン" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/dt/ZipConvertCustomerBarCode" alt="NuGet のダウンロード数" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>C#</li><li>NuGet</li><li>WebAssembly</li><li>MIT</li></ul>
-          <div class="links"><a href="https://cssho.github.io/ZipConvertCustomerBarCode/">デモ</a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode">NuGet</a><a href="https://github.com/cssho/ZipConvertCustomerBarCode">ソース</a></div>
-        </div>
-      </article>
-      <article class="card">
-        <span class="kind">Python ライブラリ</span>
-        <h3>md-condition</h3>
-        <p>Python-Markdown の拡張。文書の一部を #if / #else / #endif のコメントで囲み、シンボルで出力する所を切り替えます。</p>
-        <div class="foot">
-          <span class="badges"><a href="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml"><img src="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml/badge.svg?branch=master" alt="CI の状態" height="20" loading="lazy"></a><a href="https://pypi.org/project/md-condition/"><img src="https://img.shields.io/pypi/v/md-condition" alt="PyPI のバージョン" height="20" loading="lazy"></a><a href="https://pepy.tech/project/md-condition"><img src="https://static.pepy.tech/badge/md-condition/month" alt="PyPI の月間ダウンロード数" height="20" loading="lazy"></a></span>
-          <ul class="tags"><li>Python</li><li>PyPI</li></ul>
-          <div class="links"><a href="https://pypi.org/project/md-condition/">PyPI</a><a href="https://github.com/cssho/md-condition">ソース</a></div>
-        </div>
-      </article>
-      </div>
+      <ul class="works">
+        <li>
+          <div class="head">
+            <h3>KLEDOTRON</h3>
+            <p class="meta">Android アプリ · Kotlin · Jetpack Compose · Rust · GPL-3.0</p>
+          </div>
+          <div class="body">
+            <p>身の回りの変化を音楽に変える、セミモジュラーのシンセサイザー。傾き、明るさ、Wi-Fi の電波、端末の負荷がモジュレーションの元になり、指で線を引いて音につなぎます。</p>
+            <div class="links"><a href="https://kledotron.cssho.dev/ja/">サイト</a><a href="https://github.com/cssho/Kledotron">ソース</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>VSMarketplaceBadges</h3>
+            <p class="meta">Web サービス · .NET 10 · AWS Lambda · CloudFront · Terraform</p>
+          </div>
+          <div class="body">
+            <p>Visual Studio Marketplace の拡張機能のバッジ。バージョン、インストール数、評価を、README に貼れる画像で返します。2016 年に VSMarketplaceBadge として始め、今も動かしています。</p>
+            <figure class="show"><div class="badges"><img src="https://vsmarketplacebadges.dev/version-short/cssho.vscode-svgviewer.svg" alt="バージョン" height="20" loading="lazy"><img src="https://vsmarketplacebadges.dev/installs-short/cssho.vscode-svgviewer.svg" alt="インストール数" height="20" loading="lazy"><img src="https://vsmarketplacebadges.dev/rating-short/cssho.vscode-svgviewer.svg" alt="評価" height="20" loading="lazy"></div><figcaption>cssho.vscode-svgviewer のバッジ。いま返しているもの</figcaption></figure>
+            <span class="badges"><a href="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml"><img src="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/deploy-lambda.yml/badge.svg?branch=master" alt="デプロイの状態" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://vsmarketplacebadges.dev">vsmarketplacebadges.dev</a><a href="https://github.com/cssho/VSMarketplaceBadges">ソース</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>見守りタイマー</h3>
+            <p class="meta">Android アプリ · Java · MIT</p>
+          </div>
+          <div class="body">
+            <p>子どもの端末の、1 日の利用時間を制限するアプリ。Google ファミリー リンクと一緒に使い、端末を再起動した後も制限を保ちます。</p>
+            <span class="badges"><a href="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml"><img src="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI の状態" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://github.com/cssho/mimamori-timer">ソース</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>ZipConvertCustomer<wbr>BarCode</h3>
+            <p class="meta">.NET ライブラリ · C# · NuGet · WebAssembly · MIT</p>
+          </div>
+          <div class="body">
+            <p>郵便番号と住所から、郵便物用のカスタマバーコードを作ります。デモは、このライブラリを WebAssembly でそのままブラウザーで動かしています。</p>
+            <figure class="show"><div class="label"><svg viewBox="0 0 266 12" width="266" height="12" role="img" aria-label="〒105-0011 4-2-8 のカスタマバーコード"><rect x="0" y="0" width="2" height="12"/><rect x="4" y="4" width="2" height="8"/><rect x="8" y="0" width="2" height="12"/><rect x="12" y="0" width="2" height="12"/><rect x="16" y="4" width="2" height="4"/><rect x="20" y="0" width="2" height="12"/><rect x="24" y="4" width="2" height="4"/><rect x="28" y="4" width="2" height="4"/><rect x="32" y="0" width="2" height="12"/><rect x="36" y="4" width="2" height="4"/><rect x="40" y="0" width="2" height="12"/><rect x="44" y="0" width="2" height="12"/><rect x="48" y="4" width="2" height="4"/><rect x="52" y="4" width="2" height="4"/><rect x="56" y="0" width="2" height="12"/><rect x="60" y="4" width="2" height="4"/><rect x="64" y="4" width="2" height="4"/><rect x="68" y="0" width="2" height="12"/><rect x="72" y="0" width="2" height="12"/><rect x="76" y="4" width="2" height="4"/><rect x="80" y="0" width="2" height="12"/><rect x="84" y="0" width="2" height="12"/><rect x="88" y="4" width="2" height="4"/><rect x="92" y="0" width="2" height="12"/><rect x="96" y="0" width="2" height="8"/><rect x="100" y="4" width="2" height="8"/><rect x="104" y="4" width="2" height="4"/><rect x="108" y="0" width="2" height="12"/><rect x="112" y="4" width="2" height="4"/><rect x="116" y="0" width="2" height="12"/><rect x="120" y="4" width="2" height="8"/><rect x="124" y="0" width="2" height="8"/><rect x="128" y="4" width="2" height="4"/><rect x="132" y="0" width="2" height="12"/><rect x="136" y="4" width="2" height="4"/><rect x="140" y="0" width="2" height="8"/><rect x="144" y="4" width="2" height="8"/><rect x="148" y="0" width="2" height="12"/><rect x="152" y="4" width="2" height="4"/><rect x="156" y="4" width="2" height="8"/><rect x="160" y="0" width="2" height="8"/><rect x="164" y="4" width="2" height="4"/><rect x="168" y="4" width="2" height="8"/><rect x="172" y="0" width="2" height="8"/><rect x="176" y="4" width="2" height="4"/><rect x="180" y="4" width="2" height="8"/><rect x="184" y="0" width="2" height="8"/><rect x="188" y="4" width="2" height="4"/><rect x="192" y="4" width="2" height="8"/><rect x="196" y="0" width="2" height="8"/><rect x="200" y="4" width="2" height="4"/><rect x="204" y="4" width="2" height="8"/><rect x="208" y="0" width="2" height="8"/><rect x="212" y="4" width="2" height="4"/><rect x="216" y="4" width="2" height="8"/><rect x="220" y="0" width="2" height="8"/><rect x="224" y="4" width="2" height="4"/><rect x="228" y="4" width="2" height="8"/><rect x="232" y="0" width="2" height="8"/><rect x="236" y="4" width="2" height="4"/><rect x="240" y="4" width="2" height="8"/><rect x="244" y="0" width="2" height="8"/><rect x="248" y="4" width="2" height="4"/><rect x="252" y="4" width="2" height="4"/><rect x="256" y="0" width="2" height="12"/><rect x="260" y="4" width="2" height="8"/><rect x="264" y="0" width="2" height="12"/></svg></div><figcaption>〒105-0011 4-2-8 のカスタマバーコード</figcaption></figure>
+            <span class="badges"><a href="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml"><img src="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml/badge.svg?branch=master" alt="ビルドの状態" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/v/ZipConvertCustomerBarCode" alt="NuGet のバージョン" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/dt/ZipConvertCustomerBarCode" alt="NuGet のダウンロード数" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://cssho.github.io/ZipConvertCustomerBarCode/">デモ</a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode">NuGet</a><a href="https://github.com/cssho/ZipConvertCustomerBarCode">ソース</a></div>
+          </div>
+        </li>
+        <li>
+          <div class="head">
+            <h3>md-condition</h3>
+            <p class="meta">Python ライブラリ · PyPI</p>
+          </div>
+          <div class="body">
+            <p>Python-Markdown の拡張。文書の一部を #if / #else / #endif のコメントで囲み、シンボルで出力する所を切り替えます。</p>
+            <span class="badges"><a href="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml"><img src="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml/badge.svg?branch=master" alt="CI の状態" height="20" loading="lazy"></a><a href="https://pypi.org/project/md-condition/"><img src="https://img.shields.io/pypi/v/md-condition" alt="PyPI のバージョン" height="20" loading="lazy"></a><a href="https://pepy.tech/project/md-condition"><img src="https://static.pepy.tech/badge/md-condition/month" alt="PyPI の月間ダウンロード数" height="20" loading="lazy"></a></span>
+            <div class="links"><a href="https://pypi.org/project/md-condition/">PyPI</a><a href="https://github.com/cssho/md-condition">ソース</a></div>
+          </div>
+        </li>
+      </ul>
     </section>
     <section>
       <h2>発表</h2>
