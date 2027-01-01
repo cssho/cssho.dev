@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cssho — アプリ、ライブラリ、開発者向けの道具</title>
+<meta name="description" content="cssho が公開しているオープンソース: Android アプリ、.NET と Python のライブラリ、VS Code の拡張機能、バッジのサービス。">
+<link rel="canonical" href="https://cssho.dev/ja/">
+<link rel="alternate" hreflang="en" href="https://cssho.dev/">
+<link rel="alternate" hreflang="ja" href="https://cssho.dev/ja/">
+<meta property="og:title" content="cssho — アプリ、ライブラリ、開発者向けの道具">
+<meta property="og:description" content="cssho が公開しているオープンソース: Android アプリ、.NET と Python のライブラリ、VS Code の拡張機能、バッジのサービス。">
+<meta property="og:url" content="https://cssho.dev/ja/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='18' text-anchor='middle' fill='%23f08a5d'%3Ec_%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span>cssho.dev</span>
+    <nav>
+      <a href="/ja/" aria-current="page">日本語</a>
+      <a href="/" lang="en">English</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>cssho<span>_</span></h1>
+      <p>個人で開発をしています。Android アプリ、小さなライブラリ、開発者向けの道具を作り、ソースコードを GitHub で公開しています。このページは、公開しているリポジトリの一覧です。</p>
+      <ul>
+        <li><a href="https://github.com/cssho">github.com/cssho</a></li>
+        <li><a href="mailto:contact@cssho.dev">contact@cssho.dev</a></li>
+      </ul>
+    </div>
+    <section>
+      <h2>いま作っているもの</h2>
+      <div class="cards">
+      <article class="card wide">
+        <span class="kind">Android アプリ</span>
+        <h3>KLEDOTRON</h3>
+        <p>身の回りの変化を音楽に変える、セミモジュラーのシンセサイザー。傾き、明るさ、Wi-Fi の電波、端末の負荷がモジュレーションの元になり、指で線を引いて音につなぎます。</p>
+        <div class="foot">
+          <span class="badges"><a href="https://github.com/cssho/Kledotron/blob/master/LICENSE"><img src="https://img.shields.io/github/license/cssho/Kledotron" alt="License" height="20" loading="lazy"></a></span>
+          <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Rust</li><li>GPL-3.0</li></ul>
+          <div class="links"><a href="https://kledotron.cssho.dev/ja/">サイト</a><a href="https://github.com/cssho/Kledotron">ソース</a></div>
+        </div>
+      </article>
+      <article class="card wide">
+        <span class="kind">Web サービス</span>
+        <h3>VSMarketplaceBadges</h3>
+        <p>Visual Studio Marketplace の拡張機能のバッジ。バージョン、インストール数、評価を、README に貼れる画像で返します。2016 年に VSMarketplaceBadge として始め、今も動かしています。</p>
+        <div class="foot">
+          <span class="badges"><a href="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/test.yml"><img src="https://github.com/cssho/VSMarketplaceBadges/actions/workflows/test.yml/badge.svg?branch=master" alt="test" height="20" loading="lazy"></a><a href="https://github.com/cssho/VSMarketplaceBadges"><img src="https://img.shields.io/github/license/cssho/VSMarketplaceBadges" alt="License" height="20" loading="lazy"></a></span>
+          <ul class="tags"><li>.NET 10</li><li>AWS Lambda</li><li>CloudFront</li><li>Terraform</li></ul>
+          <div class="links"><a href="https://vsmarketplacebadges.dev">vsmarketplacebadges.dev</a><a href="https://github.com/cssho/VSMarketplaceBadges">ソース</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="kind">Android アプリ</span>
+        <h3>見守りタイマー</h3>
+        <p>子どもの端末の、1 日の利用時間を制限するアプリ。Google ファミリー リンクと一緒に使い、端末を再起動した後も制限を保ちます。</p>
+        <div class="foot">
+          <span class="badges"><a href="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml"><img src="https://github.com/cssho/mimamori-timer/actions/workflows/ci.yml/badge.svg?branch=main" alt="ci" height="20" loading="lazy"></a><a href="https://github.com/cssho/mimamori-timer/blob/main/LICENSE"><img src="https://img.shields.io/github/license/cssho/mimamori-timer" alt="License" height="20" loading="lazy"></a></span>
+          <ul class="tags"><li>Java</li><li>Android</li><li>MIT</li></ul>
+          <div class="links"><a href="https://github.com/cssho/mimamori-timer">ソース</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="kind">.NET ライブラリ</span>
+        <h3>ZipConvertCustomerBarCode</h3>
+        <p>郵便番号と住所から、郵便物用のカスタマバーコードを作ります。デモは、このライブラリを WebAssembly でそのままブラウザーで動かしています。</p>
+        <div class="foot">
+          <span class="badges"><a href="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml"><img src="https://github.com/cssho/ZipConvertCustomerBarCode/actions/workflows/build.yml/badge.svg?branch=master" alt="build" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/v/ZipConvertCustomerBarCode" alt="NuGet" height="20" loading="lazy"></a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode"><img src="https://img.shields.io/nuget/dt/ZipConvertCustomerBarCode" alt="NuGet downloads" height="20" loading="lazy"></a></span>
+          <ul class="tags"><li>C#</li><li>NuGet</li><li>WebAssembly</li><li>MIT</li></ul>
+          <div class="links"><a href="https://cssho.github.io/ZipConvertCustomerBarCode/">デモ</a><a href="https://www.nuget.org/packages/ZipConvertCustomerBarCode">NuGet</a><a href="https://github.com/cssho/ZipConvertCustomerBarCode">ソース</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="kind">Python ライブラリ</span>
+        <h3>md-condition</h3>
+        <p>Python-Markdown の拡張。文書の一部を #if / #else / #endif のコメントで囲み、シンボルで出力する所を切り替えます。</p>
+        <div class="foot">
+          <span class="badges"><a href="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml"><img src="https://github.com/cssho/md-condition/actions/workflows/pythonapp.yml/badge.svg?branch=master" alt="pythonapp" height="20" loading="lazy"></a><a href="https://pypi.org/project/md-condition/"><img src="https://img.shields.io/pypi/v/md-condition" alt="PyPI" height="20" loading="lazy"></a><a href="https://pepy.tech/project/md-condition"><img src="https://static.pepy.tech/badge/md-condition/month" alt="Downloads" height="20" loading="lazy"></a></span>
+          <ul class="tags"><li>Python</li><li>PyPI</li></ul>
+          <div class="links"><a href="https://pypi.org/project/md-condition/">PyPI</a><a href="https://github.com/cssho/md-condition">ソース</a></div>
+        </div>
+      </article>
+      </div>
+    </section>
+    <section>
+      <h2>発表</h2>
+      <ul class="rows">
+        <li>
+          <span class="name"><a href="https://github.com/cssho/XOGPRedirect">XOGPRedirect</a></span>
+          <span class="desc">VS Code Meetup #28 の LT のスライドと、ローカルで動かす Web サービス。</span>
+          <span class="meta">C# · Marp · 2024</span>
+        </li>
+        <li>
+          <span class="name"><a href="https://github.com/cssho/vscode-meetup-lt-20200219">vscode-meetup-lt-20200219</a></span>
+          <span class="desc">VS Code Meetup #3 のスライド。Marketplace の拡張機能を検索する API の使い方。</span>
+          <span class="meta">Marp · 2020</span>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>アーカイブ済み</h2>
+      <ul class="rows">
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/TwShow">TwShow</a></span>
+          <span class="desc">Twitter の画像をスライドショーで見る Web アプリ。</span>
+          <span class="meta">Node.js · 2023</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/SqlExecutor">SqlExecutor</a></span>
+          <span class="desc">MySQL か PostgreSQL に、SQL をまとめて実行する。コンテナー イメージで配る。</span>
+          <span class="meta">C# · 2022</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/SlackWebhook">SlackWebhook</a></span>
+          <span class="desc">Slack の Webhook に投稿する小さなクライアント。.NET ツールとして入れる。</span>
+          <span class="meta">C# · 2020</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/vscode-svgviewer">vscode-svgviewer</a></span>
+          <span class="desc">VS Code の拡張機能 SVG Viewer。SVG のプレビュー、PNG への書き出し、data URI のコピー。</span>
+          <span class="meta">TypeScript · 2019</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/GenerateQR">GenerateQR</a></span>
+          <span class="desc">SNS のアカウントの QR コードを作る Windows アプリ。</span>
+          <span class="meta">C# · 2018</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/datauri-to-clipboard">datauri-to-clipboard</a></span>
+          <span class="desc">画像ファイルを data URI に変えて、クリップボードにコピーする。</span>
+          <span class="meta">Node.js · 2017</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/vscode-lite-server">vscode-lite-server</a></span>
+          <span class="desc">エディターから lite-server を起動、停止する VS Code の拡張機能。</span>
+          <span class="meta">TypeScript · 2016</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/vscode-teratail">vscode-teratail</a></span>
+          <span class="desc">Q&amp;A サイト teratail の質問をエディターで読む VS Code の拡張機能。</span>
+          <span class="meta">TypeScript · 2016</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/teratailApiClient">teratailApiClient</a></span>
+          <span class="desc">.NET 用の teratail API クライアント。</span>
+          <span class="meta">C# · 2016</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/simple-chat">simple-chat</a></span>
+          <span class="desc">Electron で作ったチャットのクライアントとサーバー。通知、メッセージの履歴、参加者の一覧がある。</span>
+          <span class="meta">Electron · 2015</span>
+        </li>
+        <li class="archived">
+          <span class="name"><a href="https://github.com/cssho/node-teratail">node-teratail</a></span>
+          <span class="desc">Node.js 用の teratail API クライアント。</span>
+          <span class="meta">Node.js · 2015</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 cssho</span>
+    <span>ソースコードは GitHub にあります。ライセンスは各リポジトリにあります。</span>
+  </footer>
+</div>
+</body>
+</html>
